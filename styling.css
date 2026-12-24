@@ -1,0 +1,135 @@
+
+/* BASIC RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    color: #171717;
+}
+
+/* NAVIGATION */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #ffffff;
+}
+
+header h3 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #2878e5;
+}
+
+/* HERO SECTION */
+main section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 60px 8%;
+}
+
+/* HERO TEXT */
+section div:first-child {
+    max-width: 520px;
+}
+
+section div:first-child p:first-child {
+    color: #2878e5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+section h1 {
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+section p {
+    color: #666666;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* PROJECT BUTTON */
+section a {
+    display: inline-block;
+    background: #171717;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+section a:hover {
+    background: #2878e5;
+    transform: translateY(-3px);
+}
+
+/* HERO IMAGE */
+section img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    main section {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    section div:first-child {
+        max-width: 100%;
+    }
+
+    section img {
+        max-width: 100%;
+    }
+}
