@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me| NXT Creations</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image.png" href="logo.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0a0a0a;
+    color: #fff;
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: white;
+    color: black;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #888;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color .3s;
+}
+
+nav a:hover, nav a.active {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.hero {
+    position: relative;
+    padding: 110px 7% 85px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 35%, #242424, transparent 45%),
+        #0a0a0a;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+.line {
+    width: 35px;
+    height: 1px;
+    background: #aaa;
+}
+
+h1 {
+    font-size: clamp(65px, 11vw, 155px);
+    line-height: .95;
+    letter-spacing: -.075em;
+    margin: 30px 0;
+    font-weight: 700;
+}
+
+.outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: clamp(17px, 2vw, 23px);
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: enter .9s ease both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Moving decorative grid */
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(#ffffff09 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to right, transparent, black);
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    to { background-position: 45px 45px; }
+}
+
+.section {
+    padding: 75px 7%;
+    border-top: 1px solid #292929;
+}
+
+.section h2 {
+    font-size: clamp(32px, 5vw, 58px);
+    letter-spacing: -2px;
+    margin: 14px 0 28px;
+}
+
+.section-label {
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 16px;
+    padding: 30px;
+    transition: transform .35s, border-color .35s,
+                background .35s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #888;
+    background: #1c1c1c;
+}
+
+.number {
+    color: #888;
+    font-size: 13px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 35px;
+}
+
+.card h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.mission {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.mission p {
+    font-size: clamp(24px, 3.5vw, 46px);
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+    color: #ddd;
+}
+
+.contact {
+    background: #f4f4f4;
+    color: #111;
+    margin: 30px 7% 60px;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    transition: background .3s;
+}
+
+.contact:hover {
+    background: #d7d7d7;
+}
+
+.contact h2 {
+    font-size: clamp(30px, 5vw, 65px);
+    letter-spacing: -2px;
+}
+
+.arrow {
+    font-size: 40px;
+    transition: transform .3s;
+}
+
+.contact:hover .arrow {
+    transform: translate(5px, -5px);
+}
+
+footer {
+    padding: 25px 7%;
+    color: #888;
+    border-top: 1px solid #292929;
+    font-size: 14px;
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .hero {
+        padding: 75px 5%;
+    }
+
+    .section {
+        padding: 50px 5%;
+    }
+
+    .cards, .mission {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        margin: 20px 5% 40px;
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NXT<span>.</span></div>
+    <div class="nav-links">
+        <a href="#about" class="active">About</a>
+        <a href="#focus">Our Focus</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero" id="about">
+    <div class="grid-bg"></div>
+
+    <div class="hero-content">
+        <div class="eyebrow">
+            <span class="line"></span>
+            NXT Creations / Studio
+        </div>
+
+        <h1>About <span class="outline">Us.</span></h1>
+
+        <p>
+        Hey, I'm Aditya — an independent creator and student passionate about technology, programming and building things from scratch.
+
+        NXT CREATIONS is my personal space where I showcase my projects, experiments and everything I learn along the way.
+
+        I believe the best way to learn technology is to build with it. Every project here represents an idea, a challenge and another step forward in my journey.
+        </p>
+    </div>
+</header>
+
+<section class="section reveal" id="focus">
+    <div class="section-label">01 / What we do</div>
+    <h2>Our Focus</h2>
+
+    <div class="cards">
+        <article class="card">
+            <span class="number">/ 01</span>
+            <h3>Web Design</h3>
+            <p>Clean interfaces, thoughtful layouts
+               and distinctive visual identities.</p>
+        </article>
+
+        <article class="card">
+            <span class="number">/ 02</span>
+            <h3>Development</h3>
+            <p>Responsive websites built with modern
+               HTML, CSS and JavaScript.</p>
+        </article>
+
+        <article class="card">
+            <span class="number">/ 03</span>
+            <h3>Creativity</h3>
+            <p>Exploring new ideas through digital
+               projects and experimentation.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section mission reveal">
+    <div class="section-label">02 / Our approach</div>
+    <p>
+        Keep it simple. Make it functional.
+        Build something worth remembering.
+    </p>
+</section>
+
+<a href="mailto:ray233314@gmail.com"
+   class="contact reveal" id="contact">
+    <h2>Get in touch.</h2>
+    <span class="arrow">↗</span>
+</a>
+
+<footer>
+    © <span id="year"></span> NXT Creations
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
